@@ -9,10 +9,10 @@
           id="nav-logo"
           src="{{baseUrl}}{{#if brandLogo}}{{brandLogo}}{{else}}images/favicon-no-bg.svg{{/if}}"
           alt="{{#if brandName}}{{brandName}}{{else}}Bento PDF{{/if}} Logo"
-          class="{{#if brandLogo}}h-10 w-auto{{else}}h-8 w-8{{/if}}"
+          class="{{#if brandLogo}}tradivel-logo{{else}}h-8 w-8{{/if}}"
         />
         {{#if brandLogo}}
-        <span id="nav-brand" class="text-gray-300 text-lg ml-2 pl-4 border-l border-gray-600">
+        <span id="nav-brand" class="tradivel-rotulo">
           <a href="{{baseUrl}}">Herramientas PDF</a>
         </span>
         {{else}}

@@ -8,7 +8,12 @@ Este repositorio es público para cumplir la AGPL-3.0: los usuarios deben poder 
 ## Cambios respecto a BentoPDF (rama `tradivel`)
 - `src/partials/navbar-simple.html` y `footer-simple.html`: logo horizontal de Tradivel en lugar del icono cuadrado, rótulo
   «Herramientas PDF», y en el pie un enlace al proyecto original y a este código fuente.
-- `public/images/tradivel/`: logos de Tradivel (manual de marca). Favicons sustituidos por el icono de Tradivel.
+- `public/images/tradivel/`: logos de Tradivel (manual de marca). En cabecera y pie, sobre Petrol, el logo horizontal
+  primario negativo. Favicons sustituidos por el icono de Tradivel.
+- `simple-index.html`: la página de inicio usa las mismas plantillas de cabecera y pie que el resto.
+- `src/css/styles.css` (bloque «TRADIVEL · tema de marca» al final): paleta Petrol/Aquamarine y tintas reasignando las variables
+  de Tailwind (`--color-gray-*`, `--color-indigo-*`, `--color-blue-*`) y las de la página de inicio (`--lp-*`, `--tile-fg`),
+  Calibri en el cuerpo y Century Gothic en títulos, botón principal Aquamarine 80 % con texto Petrol. Contrastes anotados en el CSS.
 - `tradivel/build.sh`: compilación (modo simple, español, marca, módulos WASM y OCR servidos desde el propio servidor).
 - `tradivel/desplegar.sh`: subida al servidor en una carpeta nueva y cambio del enlace activo (permite volver atrás).
 

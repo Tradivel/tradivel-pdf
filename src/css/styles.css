@@ -1885,3 +1885,104 @@ details > summary .icon {
   gap: 0.25rem;
   padding: 0.25rem 0;
 }
+
+
+/* ==========================================================================
+   TRADIVEL · tema de marca (19/12/2026)
+   Paleta del brand book (Petrol #103A42, Aquamarine #659FA6) y sus tintas, sobre fondo oscuro Petrol.
+   Se reasignan las variables de Tailwind para que todas las herramientas cambien a la vez.
+   Contrastes comprobados con tradivel_brand.py: blanco/Petrol 12,3:1; #CFD8D9/Petrol 8,5:1; #A3C5CA/Petrol 6,7:1;
+   #84B2B8/Petrol 5,3:1; #A3C5CA/#1B434B 5,8:1; #84B2B8/#1B434B 4,6:1; blanco/#406168 6,7:1; blanco/#2A5058 8,8:1;
+   Petrol/#84B2B8 5,3:1 (botón principal). Aquamarine puro no se usa como texto (4,1:1 sobre Petrol).
+   #1B434B y #2A5058 son tonos derivados de Petrol (mezcla con blanco al 5 % y 12 %) para separar tarjetas y bordes del
+   fondo; no son tintas del manual. Los colores de estado (rojo, verde, amarillo) se mantienen como colores funcionales.
+   ========================================================================== */
+@theme {
+  --font-sans: Calibri, 'Carlito', Arial, sans-serif;
+  --color-gray-900: #103A42;
+  --color-gray-800: #1B434B;
+  --color-gray-700: #2A5058;
+  --color-gray-600: #406168;
+  --color-gray-500: #84B2B8;
+  --color-gray-400: #A3C5CA;
+  --color-gray-300: #CFD8D9;
+  --color-gray-200: #E0ECED;
+  --color-gray-100: #E0ECED;
+  --color-gray-50: #FFFFFF;
+  --color-indigo-50: #E0ECED;
+  --color-indigo-200: #C1D9DB;
+  --color-indigo-300: #C1D9DB;
+  --color-indigo-400: #A3C5CA;
+  --color-indigo-500: #406168;
+  --color-indigo-600: #406168;
+  --color-indigo-700: #2A5058;
+  --color-indigo-900: #2A5058;
+  --color-blue-300: #C1D9DB;
+  --color-blue-400: #A3C5CA;
+  --color-blue-500: #406168;
+  --color-blue-600: #406168;
+  --color-blue-700: #2A5058;
+  --color-blue-900: #2A5058;
+}
+
+body {
+  font-family: Calibri, 'Carlito', Arial, sans-serif;
+  background-color: #103A42;
+}
+h1, h2, h3, .tradivel-titular {
+  font-family: 'Century Gothic', 'CenturyGothic', 'Questrial', Arial, sans-serif;
+}
+
+/* Cabecera y pie en Petrol, con el logo negativo oficial */
+nav[data-simple-nav] { background-color: #103A42; border-bottom: 3px solid #659FA6; }
+footer[data-simple-footer] { background-color: #103A42; border-top-color: #659FA6; }
+.tradivel-logo { height: 41px; width: auto; }          /* dibujo visible ~26 px */
+.tradivel-logo-pie { height: 34px; }                    /* dibujo visible ~22 px */
+.tradivel-rotulo {
+  margin-left: 0.25rem; padding-left: 1rem; border-left: 1px solid #659FA6;
+  color: #CFD8D9; font-size: 1.125rem;
+  font-family: 'Century Gothic', 'CenturyGothic', 'Questrial', Arial, sans-serif;
+}
+
+/* Botón principal: Aquamarine 80 % con texto Petrol */
+.btn-gradient {
+  background-image: none;
+  background-color: #84B2B8;
+  color: #103A42;
+  font-family: 'Century Gothic', 'CenturyGothic', 'Questrial', Arial, sans-serif;
+  font-weight: 700;
+}
+.btn-gradient:hover:not(:disabled) {
+  background-color: #A3C5CA;
+  box-shadow: 0 10px 15px -3px rgba(16, 58, 66, 0.5), 0 4px 6px -4px rgba(16, 58, 66, 0.5);
+}
+.btn-gradient:focus-visible { outline: 2px solid #FFFFFF; outline-offset: 2px; }
+.btn-gradient:disabled { background-color: #406168; color: #CFD8D9; }
+
+/* Foco visible y selección */
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid #A3C5CA; outline-offset: 2px; }
+::selection { background: #659FA6; color: #103A42; }
+
+/* Página de inicio (landing.css usa sus propias variables --lp-*): misma paleta. html body.lp gana a body.lp. */
+html body.lp {
+  --lp-bg: #103A42;
+  --lp-bg-2: #1B434B;
+  --lp-bg-3: #2A5058;
+  --lp-well: #103A42;
+  --lp-line: rgba(163, 197, 202, 0.25);
+  --lp-line-2: rgba(163, 197, 202, 0.45);
+  --lp-text: #FFFFFF;
+  --lp-text-2: #CFD8D9;
+  --lp-dim: #A3C5CA;
+  --lp-accent: #406168;
+  --lp-accent-hover: #2A5058;
+  --lp-accent-2: #A3C5CA;
+  --lp-accent-3: #C1D9DB;
+  --lp-white: #FFFFFF;
+  --lp-display: 'Century Gothic', 'CenturyGothic', 'Questrial', Arial, sans-serif;
+  font-family: Calibri, 'Carlito', Arial, sans-serif;
+}
+html body.lp ::selection { background: #659FA6; color: #103A42; }
+html body.lp .lp-input:focus { box-shadow: 0 0 0 4px rgba(101, 159, 166, 0.35); }
+/* Iconos de la cuadrícula de herramientas: BentoPDF los colorea por categoría con tonos ajenos a la marca; todos en Aquamarine 60 % */
+html body.lp #tool-grid, html body.lp #tool-grid > * { --tile-fg: #A3C5CA; }

@@ -61,3 +61,6 @@ bentopdf-pymupdf-wasm/
 /security-headers-docs.conf
 /dist-*.zip
 /docs/.vitepress/cache/
+
+# Tradivel: paquetes WASM descargados por tradivel/build.sh
+tradivel/.bundle/
